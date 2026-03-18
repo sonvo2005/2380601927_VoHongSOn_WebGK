@@ -1,0 +1,98 @@
+﻿@model IEnumerable<_2380601927_VoHongSOn.Models.CartItem>
+@{
+    ViewData["Title"] = "Học phần đã chọn";
+    int tongTC = Model?.Sum(x => x.SoTinChi) ?? 0;
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary fw-bold mb-4"><i class="bi bi-cart-check"></i> DANH SÁCH ĐÃ CHỌN</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm rounded-3 overflow-hidden">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th class="ps-4">Mã HP</th>
+                    <th>Tên Học Phần</th>
+                    <th class="text-center">Số Tín Chỉ</th>
+                    <th class="text-end pe-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold text-primary">@item.MaHP</td>
+                            <td>@item.TenHP</td>
+                            <td class="text-center"><span class="badge bg-info text-dark">@item.SoTinChi</span></td>
+                            <td class="text-end pe-4">
+                                <a asp-action="RemoveFromCart" asp-route-maHP="@item.MaHP" 
+                                   class="btn btn-outline-danger btn-sm rounded-pill" 
+                                   onclick="return confirm('Xóa môn này?')">
+                                    <i class="bi bi-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">Chưa có học phần nào được chọn.</td>
+                    </tr>
+                }
+            </tbody>
+            @if (Model != null && Model.Any())
+            {
+                <tfoot class="table-warning">
+                    <tr>
+                        <td colspan="2" class="ps-4 fw-bold">Tổng số tín chỉ đăng ký:</td>
+                        <td class="text-center fw-bold text-danger fs-5">@tongTC</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            }
+        </table>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="mt-4 d-flex justify-content-between align-items-center">
+            <a asp-action="DeleteCart" class="btn btn-outline-secondary px-4 rounded-pill" 
+               onclick="return confirm('Bạn có chắc muốn xóa toàn bộ danh sách đã chọn?')">
+                <i class="bi bi-x-circle me-1"></i> Xóa đăng ký
+            </a>
+
+            <form asp-action="XacNhanDangKy" method="post">
+                <button type="submit" class="btn btn-success btn-lg px-5 shadow rounded-pill fw-bold">
+                    XÁC NHẬN LƯU ĐĂNG KÝ <i class="bi bi-cloud-arrow-up ms-2"></i>
+                </button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <div class="mt-4">
+            <a asp-action="Index" class="btn btn-primary px-4 rounded-pill">
+                <i class="bi bi-arrow-left me-1"></i> Quay lại trang đăng ký
+            </a>
+        </div>
+    }
+</div>

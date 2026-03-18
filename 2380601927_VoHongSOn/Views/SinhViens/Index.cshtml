@@ -1,0 +1,161 @@
+﻿@model IEnumerable<_2380601927_VoHongSOn.Models.SinhVien>
+
+@{
+    ViewData["Title"] = "Danh sách Sinh Viên";
+}
+
+<style>
+    body { background-color: #f1f5f9; }
+    
+    .page-header {
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .table-card {
+        background: white;
+        border-radius: 1rem;
+        border: none;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .table thead {
+        background-color: #f8fafc;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .table thead th {
+        color: #475569;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.025em;
+        padding: 1rem;
+    }
+
+    .student-row {
+        transition: all 0.2s;
+    }
+
+    .student-row:hover {
+        background-color: #f1f5f9 !important;
+    }
+
+    .student-avatar {
+        width: 45px;
+        height: 45px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 2px solid #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .btn-action-group .btn {
+        width: 35px;
+        height: 35px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        margin: 0 2px;
+        transition: all 0.2s;
+    }
+
+    .btn-action-group .btn:hover {
+        transform: scale(1.1);
+    }
+
+    .badge-gender {
+        padding: 0.5em 0.8em;
+        border-radius: 8px;
+        font-weight: 500;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="page-header d-flex justify-content-between align-items-center shadow">
+        <div>
+            <h2 class="mb-1 fw-bold">QUẢN LÝ SINH VIÊN</h2>
+            <p class="mb-0 opacity-75">Hệ thống danh sách sinh viên năm học 2026</p>
+        </div>
+        <a asp-action="Create" class="btn btn-info text-white fw-bold px-4 py-2 rounded-pill shadow-sm">
+            <i class="bi bi-person-plus-fill me-2"></i> THÊM MỚI
+        </a>
+    </div>
+
+    <div class="table-card shadow border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Hình</th>
+                        <th>Họ và Tên</th>
+                        <th>Giới tính</th>
+                        <th>Ngày sinh</th>
+                        <th>Chuyên ngành</th>
+                        <th class="text-end pe-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="student-row">
+                            <td class="ps-4">
+                                <img src="@(string.IsNullOrEmpty(item.Hinh) ? "/images/no-avatar.png" : item.Hinh)" 
+                                     alt="Avatar" class="student-avatar" />
+                            </td>
+                            <td>
+                                <div class="fw-bold text-dark">@item.HoTen</div>
+                                <small class="text-muted">MSSV: @item.MaSV</small>
+                            </td>
+                            <td>
+                                @if (item.GioiTinh == "Nam")
+                                {
+                                    <span class="badge bg-primary-subtle text-primary badge-gender border border-primary-subtle">
+                                        <i class="bi bi-gender-male"></i> Nam
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger badge-gender border border-danger-subtle">
+                                        <i class="bi bi-gender-female"></i> Nữ
+                                    </span>
+                                }
+                            </td>
+                            <td class="text-secondary">
+                                <i class="bi bi-calendar3 me-1 small"></i> @item.NgaySinh.ToString("dd/MM/yyyy")
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border p-2">
+                                    @(item.NganhHoc?.TenNganh ?? "Chưa phân ngành")
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-action-group">
+                                    <a asp-action="Edit" asp-route-id="@item.MaSV" 
+                                       class="btn btn-outline-warning" title="Chỉnh sửa">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.MaSV" 
+                                       class="btn btn-outline-info" title="Xem chi tiết">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.MaSV" 
+                                       class="btn btn-outline-danger" title="Xóa sinh viên">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

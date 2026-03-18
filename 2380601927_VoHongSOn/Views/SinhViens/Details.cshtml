@@ -1,0 +1,80 @@
+﻿@model _2380601927_VoHongSOn.Models.SinhVien
+
+@{
+    ViewData["Title"] = "Chi tiết Sinh Viên";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-info text-white text-center rounded-top-4">
+                    <h3 class="mb-0">Chi tiết Sinh Viên</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="row">
+
+                        <!-- Thông tin bên trái -->
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Họ tên</label>
+                                <div class="form-control bg-light">@Model.HoTen</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Giới tính</label>
+                                <div class="form-control bg-light">@Model.GioiTinh</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Ngày sinh</label>
+                                <div class="form-control bg-light">@Model.NgaySinh.ToString("dd/MM/yyyy")</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="fw-bold">Ngành</label>
+                                <div class="form-control bg-light">
+                                    @(Model.NganhHoc?.TenNganh ?? "Chưa có ngành")
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Hình bên phải -->
+                        <div class="col-md-6 text-center">
+                            <label class="fw-bold mb-2">Hình ảnh</label><br />
+
+                            @if (!string.IsNullOrEmpty(Model.Hinh))
+                            {
+                                <img src="@Model.Hinh" class="img-fluid rounded shadow" style="max-height:200px;" />
+                            }
+                            else
+                            {
+                                <div class="border rounded p-4 text-muted">
+                                    Chưa có hình
+                                </div>
+                            }
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            ← Quay lại
+                        </a>
+
+                        <a asp-action="Edit" asp-route-id="@Model.MaSV" class="btn btn-primary">
+                            Chỉnh sửa
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

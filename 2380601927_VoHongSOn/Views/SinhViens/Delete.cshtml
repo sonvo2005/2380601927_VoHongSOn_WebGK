@@ -1,0 +1,14 @@
+﻿@model _2380601927_VoHongSOn.Models.SinhVien
+
+<h3>Bạn có chắc muốn xóa?</h3>
+
+<div>
+    <h4>@Model.HoTen</h4>
+    <img src="@Model.Hinh" width="100" />
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MaSV" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

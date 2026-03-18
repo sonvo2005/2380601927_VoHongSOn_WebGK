@@ -1,0 +1,73 @@
+﻿@model IEnumerable<_2380601927_VoHongSOn.Models.HocPhan>
+
+@{
+    ViewData["Title"] = "Đăng ký Học phần";
+    var user = Context.Session.GetString("User");
+}
+
+<style>
+    .hp-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        background: white;
+    }
+    .hp-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+    }
+    .badge-tc { background-color: #e0f2fe; color: #0369a1; }
+    .status-pill { font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; }
+</style>
+
+<div class="container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">DANH SÁCH HỌC PHẦN</h2>
+        <p class="text-muted">Lựa chọn học phần và nhấn đăng ký để ghi danh vào lớp học</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 mb-4" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card hp-card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge badge-tc">@item.SoTinChi Tín chỉ</span>
+                            <span class="status-pill @(item.SoLuong > 0 ? "bg-light text-success" : "bg-light text-danger")">
+                                <i class="bi bi-person-fill"></i> Còn lại: @item.SoLuong
+                            </span>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold text-dark mb-1">@item.TenHP</h5>
+                        <p class="text-muted small mb-4">Mã HP: <span class="fw-bold">@item.MaHP</span></p>
+
+                        @if (user != null)
+                        {
+                            <form asp-action="DangKy" method="post">
+                                <input type="hidden" name="maHP" value="@item.MaHP" />
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold @(item.SoLuong <= 0 ? "disabled" : "")">
+                                    <i class="bi bi-pencil-square me-2"></i> Đăng ký ngay
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary w-100 rounded-pill fw-bold">
+                                <i class="bi bi-lock-fill me-2"></i> Đăng nhập để ĐK
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
